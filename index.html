@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dhanush@devops: ~</title>
+  <title>dhanush@secops: ~</title>
+  <meta name="description" content="Dhanush Suresh: cloud security &amp; DevSecOps engineer. EDR, WAF, SAST/DAST, detection pipelines, SOC/PCI-DSS. M.S. Cybersecurity, Security+." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#0f0f1a" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,16 +69,7 @@
       pointer-events: none;
     }
 
-    body::after {
-      content: '';
-      position: fixed;
-      top: -20%; left: -10%;
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(122,162,247,0.04) 0%, transparent 70%);
-      z-index: 0;
-      pointer-events: none;
-      animation: float-orb 20s ease-in-out infinite;
-    }
+
     @keyframes float-orb {
       0%, 100% { transform: translate(0, 0); }
       25% { transform: translate(80px, 60px); }
@@ -174,8 +168,6 @@
     }
     body.light-mode .hero-ascii { color: var(--color-purple); }
     body.light-mode .skill-group-label { border-top-color: rgba(197,199,214,0.6); }
-    body.light-mode #custom-cursor { background: var(--color-cmd); }
-    body.light-mode #custom-cursor-ring { border-color: rgba(59,82,217,0.35); }
 
     /* ── Theme toggle button ── */
     #theme-toggle {
@@ -215,8 +207,8 @@
     }
 
     section {
-      min-height: 90vh;
-      padding: 3rem 1.5rem;
+      min-height: auto;
+      padding: 5.5rem 1.5rem 3rem;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -226,9 +218,8 @@
       z-index: 2;
     }
     /* ── Better section heights for short content ── */
-    section.sec-short {
-      min-height: max(420px, 50vh);
-    }
+    section.sec-short { min-height: auto; }
+    #sec-hero { min-height: 88vh; padding-top: 3rem; }
     @media(min-width: 1300px) {
       section {
         margin-left: max(60px, 5vw);
@@ -237,6 +228,7 @@
       }
     }
 
+    ::selection { background: rgba(247,118,142,0.28); color: var(--text-main); }
     a {
       color: var(--color-cmd);
       text-decoration: none;
@@ -303,6 +295,7 @@
       justify-content: flex-end;
     }
     .log-line { margin-bottom: 2px; }
+    #boot-skip { position: absolute; top: 1.2rem; right: 1.5rem; font-size: 0.7rem; color: var(--text-dim); }
     .log-ok { color: var(--color-success); font-weight: bold; }
     #boot-progress-wrap {
       margin-top: 12px; height: 3px;
@@ -366,8 +359,25 @@
       font-family: var(--font-display); font-size: 1.18rem;
       color: var(--text-main); margin: 0.8rem 0 0.3rem; font-weight: 600;
     }
-    .hero-tagline { color: var(--text-muted); font-size: 0.88rem; }
-    .hero-quote { color: var(--color-success); font-size: 0.88rem; opacity: 0.7; min-height: 1.4em; }
+    .hero-tagline { color: var(--text-muted); font-size: 0.9rem; max-width: 62ch; margin: 0.4rem 0 0.9rem; line-height: 1.7; }
+    .hero-quote { color: var(--color-success); font-size: 0.85rem; opacity: 0.75; min-height: 1.4em; }
+    .hero-quote::before { content: '# '; color: var(--text-dim); }
+    .hero-quote:empty::before { content: none; }
+    .hero-link-primary { border-color: rgba(247,118,142,0.45) !important; color: var(--color-error) !important; }
+    .hero-link-primary:hover { background: rgba(247,118,142,0.1) !important; box-shadow: 0 4px 22px rgba(247,118,142,0.16) !important; }
+    .top-summary { font-size: 0.78rem; color: var(--text-dim); }
+    .sec-tag { font-size: 0.68rem; color: var(--color-error); border: 1px solid rgba(247,118,142,0.35); border-radius: 3px; padding: 0 6px; letter-spacing: 0.5px; }
+    .file-row-current { border: 1px solid var(--border) !important; border-left: 2px solid var(--color-success) !important; background: rgba(158,206,106,0.025); }
+    .cert-title { font-size: 0.95rem; font-family: var(--font-display); margin-bottom: 0.25rem; }
+    .cert-featured { border-color: rgba(247,118,142,0.35) !important; }
+    .cert-featured::before { opacity: 1 !important; background: var(--color-error) !important; }
+    .sb-red { background: var(--color-error); color: var(--bg-term); font-weight: bold; }
+    body.light-mode .sb-red { color: #fff; }
+    :focus-visible { outline: 2px solid var(--color-cmd); outline-offset: 2px; border-radius: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      #three-canvas { display: none !important; }
+    }
     .hero-links { margin-top: 2rem; display: flex; gap: 8px; flex-wrap: wrap; }
     .hero-link {
       padding: 7px 14px; border: 1px solid var(--border); border-radius: 6px;
@@ -551,8 +561,8 @@
     }
 
     @media(max-width: 600px) {
-      section { padding: 2rem 1rem; min-height: 80vh; }
-      section.sec-short { min-height: max(320px, 45vh); }
+      section { padding: 3.5rem 1rem 2rem; }
+      #sec-hero { min-height: 92vh; }
       .process-row { font-size: 0.82rem; grid-template-columns: 40px 50px 1fr 42px; }
       .pod-header, .pod-row { grid-template-columns: 1.5fr 0.7fr 1fr 0.7fr 0.7fr; font-size: 0.78rem; }
       .hero-link { font-size: 0.76rem; padding: 6px 11px; }
@@ -655,51 +665,63 @@
       background: linear-gradient(90deg, rgba(122,162,247,0.055), transparent) !important;
     }
 
-    /* ── Custom cursor — scoped, disabled on touch ── */
-    @media (pointer: fine) {
-      body, a, button, input, .hero-link, .nav-dot, .cert-block, .edu-block, .file-row, .process-row {
-        cursor: none !important;
-      }
+
+    /* ══════════════════════════════════════════
+       CALM PASS: flatter terminal, fewer competing effects
+    ══════════════════════════════════════════ */
+    body::before {
+      background-image: radial-gradient(rgba(122,162,247,0.035) 1px, transparent 1px);
+      background-size: 32px 32px; background-position: 0 0;
     }
-    #custom-cursor, #custom-cursor-ring {
-      display: none;
+    .prompt-line {
+      background: transparent; border: none; box-shadow: none; backdrop-filter: none;
+      padding: 0; border-radius: 0; margin-bottom: 1.4rem; font-size: 0.98rem;
     }
-    @media (pointer: fine) {
-      #custom-cursor, #custom-cursor-ring {
-        display: block;
-      }
+    body.light-mode .prompt-line { background: transparent; box-shadow: none; }
+    .sec-label { margin-bottom: 1.1rem; letter-spacing: 3px; }
+    .sec-label-num { background: transparent; border: none; padding: 0; color: var(--color-error); }
+    .sec-label::after { background: linear-gradient(90deg, var(--border-hover), transparent); }
+
+    #three-canvas {
+      opacity: 0.7;
+      -webkit-mask-image: radial-gradient(ellipse 60% 75% at 72% 50%, black 25%, transparent 72%);
+      mask-image: radial-gradient(ellipse 60% 75% at 72% 50%, black 25%, transparent 72%);
     }
-    #custom-cursor {
-      position: fixed;
-      width: 5px; height: 5px;
-      background: var(--color-cmd);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 999999;
-      transform: translate(-50%, -50%);
-      transition: transform 0.15s, background 0.2s, opacity 0.2s;
+    @media (max-width: 1299px) { #three-canvas { opacity: 0.35; } }
+
+    #scroll-progress { background: var(--color-cmd); box-shadow: none; height: 1px; }
+
+    .col-user { color: var(--text-dim); }
+    .col-cpu { color: var(--text-muted); font-weight: 500; }
+    .process-row { border-bottom-color: rgba(30,30,53,0.5); }
+    .process-row:hover { border-left: none; padding-left: 10px; }
+    .skill-cat { background: transparent !important; border: 1px solid currentColor; opacity: 0.75; }
+    .top-header { background: transparent !important; border: none; border-bottom: 1px solid var(--border); border-radius: 0; }
+
+    .cert-block, .edu-block {
+      background: rgba(22,22,37,0.6) !important; backdrop-filter: none;
+      box-shadow: none !important;
     }
-    #custom-cursor-ring {
-      position: fixed;
-      width: 28px; height: 28px;
-      border: 1px solid rgba(122,162,247,0.45);
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 999998;
-      transform: translate(-50%, -50%);
-      transition: width 0.25s, height 0.25s, border-color 0.25s, opacity 0.2s;
+    .cert-block:hover, .edu-block:hover {
+      transform: none; box-shadow: none !important; border-color: var(--border-hover);
     }
-    #custom-cursor.hover    { transform: translate(-50%,-50%) scale(2.2); background: rgba(122,162,247,0.5); }
-    #custom-cursor-ring.hover { width: 44px; height: 44px; border-color: rgba(122,162,247,0.25); }
-    body.crt-mode #custom-cursor      { background: #00ff41; }
-    body.crt-mode #custom-cursor-ring { border-color: rgba(0,255,65,0.4); }
+    body.light-mode .cert-block, body.light-mode .edu-block { background: rgba(232,233,242,0.7) !important; }
+
+    .hero-link { backdrop-filter: none; background: transparent; }
+    .hero-link:hover { transform: none; box-shadow: none !important; }
+    body.light-mode .hero-link { background: transparent; }
+
+    .status-bar { box-shadow: none; }
+    .sb-purple, .sb-red, .sb-green { background: transparent !important; font-weight: 500; }
+    .sb-purple { color: var(--color-purple) !important; }
+    .sb-red    { color: var(--color-error) !important; }
+    .sb-green  { color: var(--color-success) !important; }
+    body.crt-mode .sb-purple, body.crt-mode .sb-green { color: #00ff41 !important; }
   </style>
 </head>
 <body>
   <script>if(localStorage.getItem('dhanush-theme')==='light')document.body.classList.add('light-mode');</script>
 
-  <div id="custom-cursor"></div>
-  <div id="custom-cursor-ring"></div>
   <div id="scroll-progress"></div>
   <div id="crt-overlay"></div>
   <button id="theme-toggle" aria-label="Toggle light mode"><i class="bi bi-sun"></i></button>
@@ -707,16 +729,17 @@
   <canvas id="three-canvas"></canvas>
 
   <div class="nav-dots" id="nav-dots">
-    <button class="nav-dot active" data-target="sec-hero" data-label="whoami"></button>
-    <button class="nav-dot" data-target="sec-skills" data-label="skills"></button>
-    <button class="nav-dot" data-target="sec-exp" data-label="experience"></button>
-    <button class="nav-dot" data-target="sec-edu" data-label="education"></button>
-    <button class="nav-dot" data-target="sec-k8s" data-label="projects"></button>
-    <button class="nav-dot" data-target="sec-certs" data-label="certs"></button>
-    <button class="nav-dot" data-target="sec-interactive" data-label="terminal"></button>
+    <button class="nav-dot active" data-target="sec-hero" data-label="whoami" aria-label="whoami"></button>
+    <button class="nav-dot" data-target="sec-skills" data-label="skills" aria-label="skills"></button>
+    <button class="nav-dot" data-target="sec-exp" data-label="experience" aria-label="experience"></button>
+    <button class="nav-dot" data-target="sec-certs" data-label="certs" aria-label="certs"></button>
+    <button class="nav-dot" data-target="sec-k8s" data-label="projects" aria-label="projects"></button>
+    <button class="nav-dot" data-target="sec-edu" data-label="education" aria-label="education"></button>
+    <button class="nav-dot" data-target="sec-interactive" data-label="terminal" aria-label="terminal"></button>
   </div>
 
   <div id="boot-screen">
+    <div id="boot-skip">press any key to skip</div>
     <div id="boot-text"></div>
     <div id="boot-progress-wrap"><div id="boot-progress"></div></div>
   </div>
@@ -725,214 +748,163 @@
   <!-- HERO -->
   <section id="sec-hero">
     <div class="prompt-line">
-      <span class="user-path">dhanush@bectran</span><span class="chevron">❯</span>
+      <span class="user-path">dhanush@secops</span><span class="chevron">❯</span>
       <span class="command-text" id="cmd-hero"></span><span class="cursor" id="cursor-hero"></span>
     </div>
     <div class="command-output" id="out-hero">
       <div class="hero-ascii" id="hero-ascii">
-    ____  __                         __  
-   / __ \/ /_  ____ _____  __  _____/ /_ 
+    ____  __                         __
+   / __ \/ /_  ____ _____  __  _____/ /_
   / / / / __ \/ __ `/ __ \/ / / / ___/ __ \
  / /_/ / / / / /_/ / / / / /_/ (__  ) / / /
-/_____/_/ /_/\__,_/_/ /_/\__,_/____/_/ /_/ 
-                         
+/_____/_/ /_/\__,_/_/ /_/\__,_/____/_/ /_/
       </div>
-      <p class="hero-subtitle">> DevOps Engineer &middot; SRE &middot; Cybersecurity</p>
+      <p class="hero-subtitle">&gt; Cloud Security &amp; DevSecOps Engineer</p>
+      <p class="hero-tagline">I secure the path from commit to cloud edge: EDR, WAF, SAST/DAST in CI, detection pipelines, and SOC / PCI-DSS audit evidence. M.S. Cybersecurity &middot; CompTIA Security+.</p>
       <p class="hero-quote" id="hero-quote"></p>
       <div class="hero-links">
         <a class="hero-link" href="mailto:dhanushnaidu77@gmail.com"><i class="bi bi-envelope"></i>email</a>
-        <a class="hero-link" href="https://linkedin.com/in/dhanush--s/" target="_blank"><i class="bi bi-linkedin"></i>linkedin</a>
-        <a class="hero-link" href="https://github.com/dhanushnaidu77" target="_blank"><i class="bi bi-github"></i>github</a>
-        <a class="hero-link" href="https://www.youtube.com/@dhanushnaidu" target="_blank"><i class="bi bi-youtube"></i>youtube</a>
-        <a class="hero-link" href="assets/Dhanush-Suresh-Resume.pdf" target="_blank"><i class="bi bi-file-earmark-text"></i>resume</a>
+        <a class="hero-link" href="https://linkedin.com/in/dhanush--s/" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i>linkedin</a>
+        <a class="hero-link" href="https://github.com/dhanushnaidu77" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i>github</a>
+        <a class="hero-link" href="https://www.youtube.com/@dhanushnaidu" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube"></i>youtube</a>
+        <a class="hero-link hero-link-primary" href="assets/Dhanush-Suresh-Resume.pdf" target="_blank" rel="noopener noreferrer"><i class="bi bi-file-earmark-text"></i>resume</a>
       </div>
     </div>
   </section>
 
-  <!-- SKILLS — grouped with headers -->
+  <!-- SKILLS -->
   <section id="sec-skills">
     <div class="prompt-line">
-      <span class="user-path">dhanush@bectran</span><span class="chevron">❯</span>
+      <span class="user-path">dhanush@secops</span><span class="chevron">❯</span>
       <span class="command-text" id="cmd-skills"></span><span class="cursor" id="cursor-skills"></span>
     </div>
     <div class="command-output" id="out-skills">
-      <div class="mb-3" style="font-size:0.78rem; color:var(--text-dim);">
+      <div class="mb-3 top-summary">
         top - 10:23:05 up 420 days, 1 user, load average: 0.15, 0.08, 0.05<br>
-        Tasks: <span style="color:var(--color-cmd)">16 running</span>, 42 sleeping &nbsp;|&nbsp;
-        %Cpu(s): <span style="color:var(--color-success)">98.2 us</span>, 1.2 sy
+        Tasks: <span style="color:var(--color-cmd)">17 running</span>, 0 zombie &nbsp;|&nbsp;
+        threats blocked: <span style="color:var(--color-success)">all of them</span>
       </div>
       <div class="top-header">
         <span>PID</span><span>USER</span><span>COMMAND</span><span style="text-align:right">%CPU</span>
       </div>
 
-      <!-- Cloud -->
-      <div class="skill-group-label stagger-item" style="color:var(--color-cmd);">
-        <span class="sg-dot" style="background:var(--color-cmd)"></span> CLOUD
-      </div>
-      <div class="process-row stagger-item"><span class="col-pid">1001</span><span class="col-user">root</span><span class="col-cmd">aws --region us-east-1 <span class="skill-cat cat-cloud">CLOUD</span></span><span class="col-cpu">96.2</span></div>
-      <div class="process-row stagger-item"><span class="col-pid">1011</span><span class="col-user">root</span><span class="col-cmd">azure-cli + gcloud <span class="skill-cat cat-cloud">CLOUD</span></span><span class="col-cpu">69.3</span></div>
-
-      <!-- DevOps -->
-      <div class="skill-group-label stagger-item" style="color:var(--color-success);">
-        <span class="sg-dot" style="background:var(--color-success)"></span> DEVOPS
-      </div>
-      <div class="process-row stagger-item"><span class="col-pid">1002</span><span class="col-user">root</span><span class="col-cmd">kubectl --control-plane <span class="skill-cat cat-devops">DEVOPS</span></span><span class="col-cpu">94.0</span></div>
-      <div class="process-row stagger-item"><span class="col-pid">1003</span><span class="col-user">dhanush</span><span class="col-cmd">terraform apply -auto-approve <span class="skill-cat cat-devops">DEVOPS</span></span><span class="col-cpu">91.5</span></div>
-      <div class="process-row stagger-item"><span class="col-pid">1004</span><span class="col-user">ci-cd</span><span class="col-cmd">github-actions-runner <span class="skill-cat cat-devops">DEVOPS</span></span><span class="col-cpu">88.3</span></div>
-      <div class="process-row stagger-item"><span class="col-pid">1005</span><span class="col-user">dhanush</span><span class="col-cmd">docker-compose up -d <span class="skill-cat cat-devops">DEVOPS</span></span><span class="col-cpu">85.1</span></div>
-      <div class="process-row stagger-item"><span class="col-pid">1010</span><span class="col-user">dhanush</span><span class="col-cmd">helm upgrade --install <span class="skill-cat cat-devops">DEVOPS</span></span><span class="col-cpu">72.1</span></div>
-
-      <!-- Security -->
       <div class="skill-group-label stagger-item" style="color:var(--color-error);">
         <span class="sg-dot" style="background:var(--color-error)"></span> SECURITY
       </div>
-      <div class="process-row stagger-item"><span class="col-pid">1006</span><span class="col-user">sec-ops</span><span class="col-cmd">crowdstrike-falcon-sensor <span class="skill-cat cat-security">SEC</span></span><span class="col-cpu">82.4</span></div>
-      <div class="process-row stagger-item"><span class="col-pid">1013</span><span class="col-user">sec-ops</span><span class="col-cmd">aws-waf + devsecops-scan <span class="skill-cat cat-security">SEC</span></span><span class="col-cpu">64.2</span></div>
+      <div class="process-row stagger-item"><span class="col-pid">1001</span><span class="col-user">sec-ops</span><span class="col-cmd">crowdstrike-falcon --edr <span class="skill-cat cat-security">EDR</span></span><span class="col-cpu">97.4</span></div>
+      <div class="process-row stagger-item"><span class="col-pid">1002</span><span class="col-user">sec-ops</span><span class="col-cmd">aws-waf --edge + in-app-waf <span class="skill-cat cat-security">APPSEC</span></span><span class="col-cpu">95.1</span></div>
+      <div class="process-row stagger-item"><span class="col-pid">1003</span><span class="col-user">sec-ops</span><span class="col-cmd">sast-dast-scan --shift-left <span class="skill-cat cat-security">DEVSECOPS</span></span><span class="col-cpu">93.8</span></div>
+      <div class="process-row stagger-item"><span class="col-pid">1004</span><span class="col-user">audit</span><span class="col-cmd">evidence-collect --soc --pci-dss <span class="skill-cat cat-security">GRC</span></span><span class="col-cpu">90.2</span></div>
+      <div class="process-row stagger-item"><span class="col-pid">1005</span><span class="col-user">sec-ops</span><span class="col-cmd">nmap -sV + incident-response <span class="skill-cat cat-security">IR</span></span><span class="col-cpu">86.5</span></div>
 
-      <!-- Monitoring -->
       <div class="skill-group-label stagger-item" style="color:var(--color-purple);">
-        <span class="sg-dot" style="background:var(--color-purple)"></span> MONITORING
+        <span class="sg-dot" style="background:var(--color-purple)"></span> DETECTION &amp; MONITORING
       </div>
-      <div class="process-row stagger-item"><span class="col-pid">1008</span><span class="col-user">monitor</span><span class="col-cmd">datadog-agent --config <span class="skill-cat cat-monitor">MON</span></span><span class="col-cpu">77.0</span></div>
-      <div class="process-row stagger-item"><span class="col-pid">1009</span><span class="col-user">monitor</span><span class="col-cmd">grafana + prometheus <span class="skill-cat cat-monitor">MON</span></span><span class="col-cpu">74.5</span></div>
-      <div class="process-row stagger-item"><span class="col-pid">1014</span><span class="col-user">dhanush</span><span class="col-cmd">kafka-streams + elk-stack <span class="skill-cat cat-monitor">MON</span></span><span class="col-cpu">61.8</span></div>
+      <div class="process-row stagger-item"><span class="col-pid">1006</span><span class="col-user">monitor</span><span class="col-cmd">datadog log-pipelines + alerting <span class="skill-cat cat-monitor">SIEM</span></span><span class="col-cpu">88.0</span></div>
+      <div class="process-row stagger-item"><span class="col-pid">1007</span><span class="col-user">monitor</span><span class="col-cmd">elk-stack + kafka-streams <span class="skill-cat cat-monitor">LOGS</span></span><span class="col-cpu">74.1</span></div>
+      <div class="process-row stagger-item"><span class="col-pid">1008</span><span class="col-user">monitor</span><span class="col-cmd">grafana + prometheus <span class="skill-cat cat-monitor">MON</span></span><span class="col-cpu">72.5</span></div>
 
-      <!-- Languages -->
+      <div class="skill-group-label stagger-item" style="color:var(--color-cmd);">
+        <span class="sg-dot" style="background:var(--color-cmd)"></span> CLOUD
+      </div>
+      <div class="process-row stagger-item"><span class="col-pid">1009</span><span class="col-user">root</span><span class="col-cmd">aws --vpc --iam --region us-east-1 <span class="skill-cat cat-cloud">CLOUD</span></span><span class="col-cpu">92.3</span></div>
+      <div class="process-row stagger-item"><span class="col-pid">1010</span><span class="col-user">root</span><span class="col-cmd">azure-cli + gcloud <span class="skill-cat cat-cloud">CLOUD</span></span><span class="col-cpu">66.0</span></div>
+
+      <div class="skill-group-label stagger-item" style="color:var(--color-success);">
+        <span class="sg-dot" style="background:var(--color-success)"></span> INFRA &amp; PIPELINES
+      </div>
+      <div class="process-row stagger-item"><span class="col-pid">1011</span><span class="col-user">ci-cd</span><span class="col-cmd">github-actions + jenkins + argocd <span class="skill-cat cat-devops">CI/CD</span></span><span class="col-cpu">89.7</span></div>
+      <div class="process-row stagger-item"><span class="col-pid">1012</span><span class="col-user">dhanush</span><span class="col-cmd">terraform + ansible <span class="skill-cat cat-devops">IAC</span></span><span class="col-cpu">87.9</span></div>
+      <div class="process-row stagger-item"><span class="col-pid">1013</span><span class="col-user">root</span><span class="col-cmd">kubectl + helm + docker <span class="skill-cat cat-devops">K8S</span></span><span class="col-cpu">85.2</span></div>
+
       <div class="skill-group-label stagger-item" style="color:var(--color-warn);">
         <span class="sg-dot" style="background:var(--color-warn)"></span> LANGUAGES
       </div>
-      <div class="process-row stagger-item"><span class="col-pid">1007</span><span class="col-user">dhanush</span><span class="col-cmd">python3 automation.py <span class="skill-cat cat-lang">LANG</span></span><span class="col-cpu">79.8</span></div>
-      <div class="process-row stagger-item"><span class="col-pid">1012</span><span class="col-user">dhanush</span><span class="col-cmd">go run main.go <span class="skill-cat cat-lang">LANG</span></span><span class="col-cpu">67.0</span></div>
-      <div class="process-row stagger-item"><span class="col-pid">1015</span><span class="col-user">dhanush</span><span class="col-cmd">bash + powershell + java <span class="skill-cat cat-lang">LANG</span></span><span class="col-cpu">59.5</span></div>
-      <div class="process-row stagger-item"><span class="col-pid">1016</span><span class="col-user">dhanush</span><span class="col-cmd">react + node.js + html/css <span class="skill-cat cat-lang">LANG</span></span><span class="col-cpu">57.0</span></div>
+      <div class="process-row stagger-item"><span class="col-pid">1014</span><span class="col-user">dhanush</span><span class="col-cmd">python3 + bash <span class="skill-cat cat-lang">LANG</span></span><span class="col-cpu">83.0</span></div>
+      <div class="process-row stagger-item"><span class="col-pid">1015</span><span class="col-user">dhanush</span><span class="col-cmd">powershell + go + sql <span class="skill-cat cat-lang">LANG</span></span><span class="col-cpu">64.4</span></div>
+      <div class="process-row stagger-item"><span class="col-pid">1016</span><span class="col-user">dhanush</span><span class="col-cmd">java + node.js + react <span class="skill-cat cat-lang">LANG</span></span><span class="col-cpu">55.8</span></div>
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
+  <!-- EXPERIENCE (newest first) -->
   <section id="sec-exp">
     <div class="prompt-line">
-      <span class="user-path">dhanush@bectran</span><span class="chevron">❯</span>
+      <span class="user-path">dhanush@secops</span><span class="chevron">❯</span>
       <span class="command-text" id="cmd-exp"></span><span class="cursor" id="cursor-exp"></span>
     </div>
     <div class="command-output" id="out-exp">
-      <div class="mb-3" style="font-size:0.85rem; color:var(--text-dim);">total 3</div>
-      <div class="file-row stagger-item">
+      <div class="mb-3 top-summary">total 3</div>
+
+      <div class="file-row file-row-current stagger-item">
         <div class="file-meta">
-          <span class="perms">-rwxr-xr-x</span><span class="owner">root</span>
-          <span class="date">Oct 2021 – Aug 2022</span><span class="filename">./IIT_Madras_DevOps.sh</span>
+          <span class="perms">drwxr-x---</span>
+          <span class="owner" style="color:var(--color-success)">current</span>
+          <span class="date">Jan 2025 – Present</span><span class="filename dir">./devops_security_engineer/</span>
         </div>
-        <div class="file-desc">
-          # Architected AWS infra from scratch for <span class="tech">450 big data telemetry devices</span> with NLBs.<br>
-          # <span class="highlight">Reduced cloud costs by 17%</span> via auto-scaling, spot instances &amp; intelligent tiering.<br>
-          # Managed <span class="tech">MongoDB, PostgreSQL &amp; DynamoDB</span> with read replicas for HA.<br>
-          # Automated DB backups to S3 with lifecycle policies using <span class="tech">Python &amp; Bash</span>.<br>
-          # IoT broker on multi-stage <span class="tech">Node-RED Docker</span> on <span class="tech">EKS</span>.<br>
-          # Observability via <span class="tech">Prometheus + Grafana</span>; IaC with <span class="tech">Terraform + Ansible</span>.
+        <div class="file-desc" style="color: var(--text-main);">
+          # <b style="color:var(--color-success)">⬤ HEAD</b> &nbsp;<span class="sec-tag">security-focused role</span><br>
+          # Onboarded <span class="tech">CrowdStrike EDR</span> across endpoints; configured <span class="tech">AWS WAF</span> to block threats at the edge.<br>
+          # Built an <span class="tech">in-app WAF</span> for context-based detection of malicious requests.<br>
+          # Shifted security left: <span class="tech">SAST/DAST</span> in CI and security baselines across cloud &amp; endpoints.<br>
+          # Collected and organized evidence for <span class="highlight">SOC audit &amp; PCI-DSS compliance</span>.<br>
+          # Built <span class="tech">Datadog</span> log pipelines &amp; production alerting for detection and response.<br>
+          # <span class="tech">GitHub Actions</span> deploy pipelines with automated backups, API tests &amp; rollback-on-failure.
         </div>
       </div>
+
       <div class="file-row stagger-item">
         <div class="file-meta">
-          <span class="perms">-rwxr-xr-x</span><span class="owner">dhanush</span>
-          <span class="date">Aug 2022 – Dec 2022</span><span class="filename">./Donyati_DevOps_Eng.py</span>
+          <span class="perms">-rwxr-x---</span><span class="owner">dhanush</span>
+          <span class="date">Aug 2022 – Dec 2022</span><span class="filename">./devops_engineer.py</span>
         </div>
         <div class="file-desc">
+          # Shift-left security with <span class="tech">Nmap &amp; CrowdStrike</span>; migrated ops scripts to <span class="tech">AWS Lambda</span>.<br>
+          # Custom <span class="tech">VPCs</span> with public/private subnet isolation, ALBs &amp; auto-scaling.<br>
           # CI/CD via <span class="tech">Jenkins, GitHub Actions &amp; ArgoCD</span> → multi-stage Docker to <span class="tech">K8s</span>.<br>
-          # Custom <span class="tech">VPCs</span> with public/private subnets, ALBs &amp; auto-scaling for large-scale apps.<br>
-          # Migrated scripts to <span class="tech">AWS Lambda</span>; shift-left with <span class="tech">Nmap &amp; Crowdstrike</span>.<br>
           # <span class="highlight">Trained 14 graduate engineers</span> on Linux administration &amp; AWS best practices.
         </div>
       </div>
+
       <div class="file-row stagger-item">
         <div class="file-meta">
-          <span class="perms">drwxrwxrwx</span>
-          <span class="owner" style="color:var(--color-success)">current</span>
-          <span class="date">Jan 2025 – Present</span><span class="filename dir">./Bectran_DevOps_Engineer/</span>
+          <span class="perms">-rwxr-x---</span><span class="owner">root</span>
+          <span class="date">Oct 2021 – Aug 2022</span><span class="filename">./cloud_devops_engineer.sh</span>
         </div>
-        <div class="file-desc" style="color: var(--text-main);">
-          # <b style="color:var(--color-success)">⬤ HEAD</b> (Active)<br>
-          # Deployment pipelines on <span class="tech">GitHub Actions</span> — automated backups, API testing &amp; rollback-on-failure.<br>
-          # Shift-left: <span class="tech">SAST/DAST</span> tooling &amp; security best practices across cloud &amp; endpoints.<br>
-          # Evidence collection for <span class="highlight">SOC audit &amp; PCI-DSS compliance</span>.<br>
-          # Onboarded <span class="tech">Crowdstrike EDR</span>; configured <span class="tech">AWS WAF</span> to block threats at edge.<br>
-          # Built <span class="tech">Datadog</span> log pipelines &amp; alerting for prod; in-app WAF for context-based detection.
+        <div class="file-desc">
+          # Architected AWS infra from scratch for <span class="tech">450 big-data telemetry devices</span> behind NLBs.<br>
+          # <span class="highlight">Reduced cloud costs by 17%</span> via auto-scaling, spot instances &amp; intelligent tiering.<br>
+          # HA <span class="tech">MongoDB, PostgreSQL &amp; DynamoDB</span>; automated backups to S3 with lifecycle policies.<br>
+          # IoT broker on multi-stage <span class="tech">Node-RED</span> on <span class="tech">EKS</span>; observability with <span class="tech">Prometheus + Grafana</span>; IaC with <span class="tech">Terraform + Ansible</span>.
         </div>
       </div>
     </div>
   </section>
 
-  <!-- EDUCATION -->
-  <section id="sec-edu" class="sec-short">
-    <div class="prompt-line">
-      <span class="user-path">dhanush@bectran</span><span class="chevron">❯</span>
-      <span class="command-text" id="cmd-edu"></span><span class="cursor" id="cursor-edu"></span>
-    </div>
-    <div class="command-output" id="out-edu">
-      <div class="mb-3" style="font-size:0.82rem; color:var(--text-dim);"># /etc/education.conf</div>
-      <div class="edu-block stagger-item">
-        <div class="edu-degree"><i class="bi bi-mortarboard me-2"></i>M.S. Cybersecurity</div>
-        <div class="edu-school">California State University – Dominguez Hills, Carson, CA</div>
-        <div class="edu-detail">Jan 2023 – Dec 2024 &nbsp;&middot;&nbsp; GPA: <span style="color:var(--color-success); font-weight:700;">3.94</span></div>
-      </div>
-      <div class="edu-block stagger-item">
-        <div class="edu-degree"><i class="bi bi-mortarboard me-2"></i>B.Tech</div>
-        <div class="edu-school">SRM Institute of Technology, Chennai, TN</div>
-        <div class="edu-detail">Sep 2017 – Jun 2021</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="sec-k8s">
-    <div class="prompt-line">
-      <span class="user-path">dhanush@bectran</span><span class="chevron">❯</span>
-      <span class="command-text" id="cmd-k8s"></span><span class="cursor" id="cursor-k8s"></span>
-    </div>
-    <div class="command-output" id="out-k8s">
-      <div class="pod-header stagger-item">
-        <span>NAME</span><span>READY</span><span>STATUS</span><span>RESTARTS</span><span>AGE</span>
-      </div>
-      <div class="pod-row stagger-item">
-        <span class="pod-name">sales-dashboard-api</span>
-        <span style="color:var(--text-muted)">1/1</span>
-        <span class="pod-status-running">Running</span>
-        <span style="color:var(--text-muted)">0</span>
-        <span style="color:var(--text-muted)">14d</span>
-      </div>
-      <div class="pod-desc stagger-item">> AI-driven dashboard using Python/OpenSearch.</div>
-      <div class="pod-row stagger-item">
-        <span class="pod-name">ransomware-sim-job</span>
-        <span style="color:var(--text-muted)">0/1</span>
-        <span class="pod-status-completed">Completed</span>
-        <span style="color:var(--text-muted)">0</span>
-        <span style="color:var(--text-muted)">5d</span>
-      </div>
-      <div class="pod-desc stagger-item">> Incident response simulation for security audit.</div>
-      <div class="pod-row stagger-item">
-        <span class="pod-name">terraform-infra-prov</span>
-        <span style="color:var(--text-muted)">2/2</span>
-        <span class="pod-status-running">Running</span>
-        <span style="color:var(--text-muted)">3</span>
-        <span style="color:var(--text-muted)">24d</span>
-      </div>
-      <div class="pod-desc stagger-item">> Automated AWS provisioning via GitHub Actions + Terraform.</div>
-    </div>
-  </section>
-
-  <!-- CERTS -->
+  <!-- CERTS (moved up: security credential first) -->
   <section id="sec-certs" class="sec-short">
     <div class="prompt-line">
-      <span class="user-path">dhanush@bectran:~/certs</span><span class="chevron">❯</span>
+      <span class="user-path">dhanush@secops:~/certs</span><span class="chevron">❯</span>
       <span class="command-text" id="cmd-certs"></span><span class="cursor" id="cursor-certs"></span>
     </div>
     <div class="command-output" id="out-certs">
       <div class="row g-3">
         <div class="col-md-6 stagger-item">
+          <div class="cert-block cert-featured">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <small style="color:var(--text-dim)">SY0-601</small>
+              <span class="status-ok"><i class="bi bi-shield-check"></i> VERIFIED</span>
+            </div>
+            <h5 class="cert-title" style="color:var(--color-error);">CompTIA Security+</h5>
+            <small style="color:var(--text-muted)">CompTIA</small>
+          </div>
+        </div>
+        <div class="col-md-6 stagger-item">
           <div class="cert-block">
             <div class="d-flex justify-content-between align-items-center mb-2">
               <small style="color:var(--text-dim)">AWS-SAA-C03</small>
-              <span class="status-ok">VERIFIED</span>
+              <span class="status-ok"><i class="bi bi-shield-check"></i> VERIFIED</span>
             </div>
-            <h5 class="mb-1" style="color:var(--color-peach); font-size:0.95rem; font-family:var(--font-display);">AWS Solutions Architect – Associate</h5>
+            <h5 class="cert-title" style="color:var(--color-peach);">AWS Solutions Architect – Associate</h5>
             <small style="color:var(--text-muted)">Amazon Web Services</small>
           </div>
         </div>
@@ -940,32 +912,80 @@
           <div class="cert-block">
             <div class="d-flex justify-content-between align-items-center mb-2">
               <small style="color:var(--text-dim)">HASH-003</small>
-              <span class="status-ok">VERIFIED</span>
+              <span class="status-ok"><i class="bi bi-shield-check"></i> VERIFIED</span>
             </div>
-            <h5 class="mb-1" style="color:var(--color-purple); font-size:0.95rem; font-family:var(--font-display);">Terraform Associate</h5>
+            <h5 class="cert-title" style="color:var(--color-purple);">Terraform Associate</h5>
             <small style="color:var(--text-muted)">HashiCorp</small>
           </div>
         </div>
         <div class="col-md-6 stagger-item">
           <div class="cert-block">
             <div class="d-flex justify-content-between align-items-center mb-2">
-              <small style="color:var(--text-dim)">SY0-601</small>
-              <span class="status-ok">VERIFIED</span>
-            </div>
-            <h5 class="mb-1" style="color:var(--color-error); font-size:0.95rem; font-family:var(--font-display);">CompTIA Security+</h5>
-            <small style="color:var(--text-muted)">CompTIA</small>
-          </div>
-        </div>
-        <div class="col-md-6 stagger-item">
-          <div class="cert-block">
-            <div class="d-flex justify-content-between align-items-center mb-2">
               <small style="color:var(--text-dim)">AZ-900</small>
-              <span class="status-ok">VERIFIED</span>
+              <span class="status-ok"><i class="bi bi-shield-check"></i> VERIFIED</span>
             </div>
-            <h5 class="mb-1" style="color:var(--color-cyan); font-size:0.95rem; font-family:var(--font-display);">Azure Fundamentals</h5>
+            <h5 class="cert-title" style="color:var(--color-cyan);">Azure Fundamentals</h5>
             <small style="color:var(--text-muted)">Microsoft</small>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="sec-k8s">
+    <div class="prompt-line">
+      <span class="user-path">dhanush@secops</span><span class="chevron">❯</span>
+      <span class="command-text" id="cmd-k8s"></span><span class="cursor" id="cursor-k8s"></span>
+    </div>
+    <div class="command-output" id="out-k8s">
+      <div class="pod-header stagger-item">
+        <span>NAME</span><span>READY</span><span>STATUS</span><span>RESTARTS</span><span>AGE</span>
+      </div>
+      <div class="pod-row stagger-item">
+        <span class="pod-name">ransomware-ir-sim</span>
+        <span style="color:var(--text-muted)">1/1</span>
+        <span class="pod-status-completed">Completed</span>
+        <span style="color:var(--text-muted)">0</span>
+        <span style="color:var(--text-muted)">5d</span>
+      </div>
+      <div class="pod-desc stagger-item">&gt; Ransomware incident-response simulation run for a security audit.</div>
+      <div class="pod-row stagger-item">
+        <span class="pod-name">terraform-infra-prov</span>
+        <span style="color:var(--text-muted)">2/2</span>
+        <span class="pod-status-running">Running</span>
+        <span style="color:var(--text-muted)">0</span>
+        <span style="color:var(--text-muted)">24d</span>
+      </div>
+      <div class="pod-desc stagger-item">&gt; Automated AWS provisioning via GitHub Actions + Terraform.</div>
+      <div class="pod-row stagger-item">
+        <span class="pod-name">sales-dashboard-api</span>
+        <span style="color:var(--text-muted)">1/1</span>
+        <span class="pod-status-running">Running</span>
+        <span style="color:var(--text-muted)">0</span>
+        <span style="color:var(--text-muted)">14d</span>
+      </div>
+      <div class="pod-desc stagger-item">&gt; AI-driven dashboard using Python/OpenSearch.</div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="sec-edu" class="sec-short">
+    <div class="prompt-line">
+      <span class="user-path">dhanush@secops</span><span class="chevron">❯</span>
+      <span class="command-text" id="cmd-edu"></span><span class="cursor" id="cursor-edu"></span>
+    </div>
+    <div class="command-output" id="out-edu">
+      <div class="mb-3 top-summary"># /etc/education.conf</div>
+      <div class="edu-block stagger-item">
+        <div class="edu-degree"><i class="bi bi-shield-lock me-2"></i>M.S. Cybersecurity</div>
+        <div class="edu-school">California State University – Dominguez Hills, Carson, CA</div>
+        <div class="edu-detail">Jan 2023 – Dec 2024 &nbsp;&middot;&nbsp; GPA: <span style="color:var(--color-success); font-weight:700;">3.94</span></div>
+      </div>
+      <div class="edu-block stagger-item">
+        <div class="edu-degree"><i class="bi bi-mortarboard me-2"></i>B.Tech</div>
+        <div class="edu-school">SRM Institute of Technology, Chennai, TN</div>
+        <div class="edu-detail">Sep 2017 – Jun 2021</div>
       </div>
     </div>
   </section>
@@ -984,7 +1004,8 @@
 
   <div class="status-bar">
     <div class="sb-section sb-blue"><i class="bi bi-terminal me-1"></i>NORMAL</div>
-    <div class="sb-section sb-purple"><i class="bi bi-git me-1"></i>master*</div>
+    <div class="sb-section sb-purple"><i class="bi bi-git me-1"></i>main</div>
+    <div class="sb-section sb-red"><i class="bi bi-shield-lock me-1"></i>hardened</div>
     <div class="sb-section sb-dark" id="sb-section-name">~/whoami</div>
     <div class="sb-section" style="color:var(--text-dim)">utf-8</div>
     <div class="sb-section" style="color:var(--text-dim)">linux</div>
@@ -996,21 +1017,19 @@
        BOOT SEQUENCE — skips on repeat visits
     ══════════════════════════════════════════ */
     const bootText = [
-      "[  0.000] Linux version 6.8.0-generic (dhanush@server)",
-      "[  0.002] BOOT_IMAGE=/boot/vmlinuz root=UUID=portfolio-v3",
-      "[  0.045] Kernel: init_skills=true load_experience=1",
-      "[  0.112] secureboot: Secure boot enabled",
-      "[  0.243] CPU: Dhanush Neural Engine (1 User, 100% Focus)",
-      "[  0.450] Memory: 32GB allocated → Kubernetes Clusters",
-      "[  0.890] TCP/IP hash table: 65536 entries",
-      "[  1.200] Mounting filesystems...",
-      "[  1.500] EXT4-fs (sda1): mounted, ordered data mode",
-      "[  1.800] systemd[1]: Starting DevOps Orchestration...",
-      "[  2.100] systemd[1]: Started Docker Container Engine.",
-      "[  2.400] k8s-agent: connecting to master node...",
-      "[  2.800] k8s-agent: node 'dhanush-portfolio' Ready",
-      "[  3.100] Loading: [HTML5] [CSS3] [JS] [WebGL]",
-      "[  3.500] Welcome to Dhanush OS v3."
+      "[  0.000] Linux version 6.8.0-hardened (dhanush@secops)",
+      "[  0.004] secureboot: Secure boot enabled",
+      "[  0.031] Kernel: lockdown=integrity init_on_alloc=1",
+      "[  0.118] LSM: initializing apparmor, yama",
+      "[  0.402] audit: initializing netlink subsys (enabled)",
+      "[  0.861] nftables: default input policy DROP",
+      "[  1.204] EXT4-fs (dm-0): mounted LUKS volume, ordered data mode",
+      "[  1.630] systemd[1]: Started CrowdStrike Falcon Sensor.",
+      "[  1.912] systemd[1]: Started Datadog Agent (log pipeline).",
+      "[  2.240] waf: rule groups loaded: core, sqli, xss, bot-control",
+      "[  2.588] sast: 0 critical findings on main",
+      "[  2.903] compliance: SOC / PCI-DSS evidence collected",
+      "[  3.200] Welcome, guest. Session is being logged."
     ];
 
     const bootScreen = document.getElementById('boot-screen');
@@ -1018,13 +1037,29 @@
     const bootProgress = document.getElementById('boot-progress');
     let bootIndex = 0;
 
+    function endBoot() {
+      bootIndex = bootText.length;
+      bootScreen.style.transition = 'opacity 0.4s';
+      bootScreen.style.opacity = '0';
+      setTimeout(() => { bootScreen.style.display = 'none'; }, 400);
+    }
     function runBoot() {
+      // Skip the boot log on repeat visits this session, and on reduced-motion
+      if (sessionStorage.getItem('booted') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        bootScreen.style.display = 'none'; return;
+      }
+      if (bootIndex === 0) {
+        sessionStorage.setItem('booted', '1');
+        const skip = () => { endBoot(); document.removeEventListener('keydown', skip); bootScreen.removeEventListener('click', skip); };
+        document.addEventListener('keydown', skip); bootScreen.addEventListener('click', skip);
+      }
+      if (bootScreen.style.opacity === '0') return;
       if (bootIndex < bootText.length) {
         const line = document.createElement('div');
         line.className = 'log-line';
         let c = bootText[bootIndex];
-        if (/Started|Ready|enabled|mounted/i.test(c))
-          c = c.replace(/(Started|Ready|enabled|mounted)/gi, '<span class="log-ok">$1</span>');
+        if (/Started|enabled|mounted|DROP|collected|loaded|0 critical/i.test(c))
+          c = c.replace(/(Started|enabled|mounted|DROP|collected|loaded|0 critical)/gi, '<span class="log-ok">$1</span>');
         line.innerHTML = c;
         bootContainer.appendChild(line);
         bootProgress.style.width = ((bootIndex + 1) / bootText.length * 100) + '%';
@@ -1044,12 +1079,12 @@
        SECTION TYPING ANIMATIONS
     ══════════════════════════════════════════ */
     const sections = [
-      { id: 'hero',  command: 'whoami',                    label: '~/whoami'     },
-      { id: 'skills',command: 'top -b -n 1 | head -n 20', label: '~/skills'     },
-      { id: 'exp',   command: 'ls -ltr ~/experience',      label: '~/experience' },
-      { id: 'edu',   command: 'cat /etc/education.conf',   label: '~/education'  },
-      { id: 'k8s',   command: 'kubectl get pods -n projects', label: '~/projects'},
-      { id: 'certs', command: './verify_certs.sh --verbose',  label: '~/certs'   }
+      { id: 'hero',  command: 'whoami',                        label: '~/whoami'     },
+      { id: 'skills',command: 'top -b -n 1 | head -n 20',     label: '~/skills'     },
+      { id: 'exp',   command: 'ls -lt ~/experience',           label: '~/experience' },
+      { id: 'certs', command: 'gpg --verify ~/certs/*.sig',    label: '~/certs'      },
+      { id: 'k8s',   command: 'kubectl get pods -n projects',  label: '~/projects'   },
+      { id: 'edu',   command: 'cat /etc/education.conf',       label: '~/education'  }
     ];
 
     function typeCommand(elId, text, speed, cb) {
@@ -1089,13 +1124,13 @@
     /* ══════════════════════════════════════════
        HERO QUOTE
     ══════════════════════════════════════════ */
-    const quoteText = '"Automating the boring stuff, securing the important stuff."';
+    const quoteText = 'shift left. log everything. trust nothing by default.';
     function typeQuote() {
       const el = document.getElementById('hero-quote');
       let i = 0;
       function t() { if (i < quoteText.length) { el.textContent += quoteText[i]; i++; setTimeout(t, 35); } }
       // Delay less if boot was skipped
-      const delay = 1800;
+      const delay = sessionStorage.getItem('booted') && !document.getElementById('boot-skip').offsetParent ? 600 : 1800;
       setTimeout(t, delay);
     }
 
@@ -1175,18 +1210,18 @@
    / __ \\/ /_ 
   / / / / __ \\
  / /_/ / / / /
-/_____/_/ /_/ </div><div class="neofetch-info"><div><span class="nf-label">OS:</span> <span class="nf-val">Dhanush OS 3.0 LTS</span></div><div><span class="nf-label">Host:</span> <span class="nf-val">Bectran / Chicago, IL</span></div><div><span class="nf-label">Kernel:</span> <span class="nf-val">6.8.0-devops-generic</span></div><div><span class="nf-label">Uptime:</span> <span class="nf-val">3+ years in DevOps</span></div><div><span class="nf-label">Shell:</span> <span class="nf-val">bash + python + golang</span></div><div><span class="nf-label">DE:</span> <span class="nf-val">AWS / K8s / Terraform / Docker</span></div><div><span class="nf-label">Certs:</span> <span class="nf-val">AWS SAA | Terraform | Sec+ | AZ-900</span></div><div><span class="nf-label">Edu:</span> <span class="nf-val">M.S. Cybersecurity (3.94 GPA)</span></div><div class="nf-colors"><div class="nf-color-dot" style="background:#7aa2f7"></div><div class="nf-color-dot" style="background:#ff9e64"></div><div class="nf-color-dot" style="background:#9ece6a"></div><div class="nf-color-dot" style="background:#e0af68"></div><div class="nf-color-dot" style="background:#f7768e"></div><div class="nf-color-dot" style="background:#bb9af7"></div><div class="nf-color-dot" style="background:#73daca"></div><div class="nf-color-dot" style="background:#7dcfff"></div></div></div></div>`;
+/_____/_/ /_/ </div><div class="neofetch-info"><div><span class="nf-label">OS:</span> <span class="nf-val">Dhanush OS 3.1 (hardened)</span></div><div><span class="nf-label">Host:</span> <span class="nf-val">Chicago, IL</span></div><div><span class="nf-label">Kernel:</span> <span class="nf-val">6.8.0-hardened</span></div><div><span class="nf-label">Uptime:</span> <span class="nf-val">4+ years in DevOps &amp; security</span></div><div><span class="nf-label">Shell:</span> <span class="nf-val">bash + python + golang</span></div><div><span class="nf-label">Sec:</span> <span class="nf-val">CrowdStrike / AWS WAF / SAST-DAST / Datadog</span></div><div><span class="nf-label">Infra:</span> <span class="nf-val">AWS / K8s / Terraform / Docker</span></div><div><span class="nf-label">Certs:</span> <span class="nf-val">Security+ | AWS SAA | Terraform | AZ-900</span></div><div><span class="nf-label">Edu:</span> <span class="nf-val">M.S. Cybersecurity (3.94 GPA)</span></div><div class="nf-colors"><div class="nf-color-dot" style="background:#7aa2f7"></div><div class="nf-color-dot" style="background:#ff9e64"></div><div class="nf-color-dot" style="background:#9ece6a"></div><div class="nf-color-dot" style="background:#e0af68"></div><div class="nf-color-dot" style="background:#f7768e"></div><div class="nf-color-dot" style="background:#bb9af7"></div><div class="nf-color-dot" style="background:#73daca"></div><div class="nf-color-dot" style="background:#7dcfff"></div></div></div></div>`;
 
     const cmds = {
-      help: `<div style="color:var(--text-dim);margin-bottom:4px">Available Commands:</div><div><span style="color:var(--color-cmd)">neofetch</span>  — system info</div><div><span style="color:var(--color-cmd)">skills</span>    — skill categories</div><div><span style="color:var(--color-cmd)">certs</span>     — certifications</div><div><span style="color:var(--color-cmd)">history</span>   — career git log</div><div><span style="color:var(--color-cmd)">ls</span>        — list sections</div><div><span style="color:var(--color-cmd)">whoami</span>    — identify user</div><div><span style="color:var(--color-cmd)">contact</span>   — contact info</div><div><span style="color:var(--color-cmd)">resume</span>    — open resume</div><div><span style="color:var(--color-cmd)">theme</span>     — toggle CRT mode</div><div><span style="color:var(--color-cmd)">matrix</span>    — ???</div><div><span style="color:var(--color-cmd)">cowsay</span>    — moo</div><div><span style="color:var(--color-cmd)">clear</span>     — clear terminal</div>`,
+      help: `<div style="color:var(--text-dim);margin-bottom:4px">Available Commands:</div><div><span style="color:var(--color-cmd)">neofetch</span>  — system info</div><div><span style="color:var(--color-cmd)">skills</span>    — skill categories</div><div><span style="color:var(--color-cmd)">nmap</span>      — scan this portfolio</div><div><span style="color:var(--color-cmd)">certs</span>     — certifications</div><div><span style="color:var(--color-cmd)">history</span>   — career git log</div><div><span style="color:var(--color-cmd)">ls</span>        — list sections</div><div><span style="color:var(--color-cmd)">whoami</span>    — identify user</div><div><span style="color:var(--color-cmd)">contact</span>   — contact info</div><div><span style="color:var(--color-cmd)">resume</span>    — open resume</div><div><span style="color:var(--color-cmd)">theme</span>     — toggle CRT mode</div><div><span style="color:var(--color-cmd)">matrix</span>    — ???</div><div><span style="color:var(--color-cmd)">cowsay</span>    — moo</div><div><span style="color:var(--color-cmd)">clear</span>     — clear terminal</div>`,
       neofetch: nfHTML,
-      ls: '<span style="color:var(--color-purple)">about/  skills/  experience/  education/  projects/  certs/</span>',
+      ls: '<span style="color:var(--color-purple)">about/  skills/  experience/  certs/  projects/  education/</span>',
       whoami: '<span style="color:var(--text-muted)">guest</span> (unauthorized — try <span style="color:var(--color-cmd)">sudo</span>)',
-      contact: `<div><span style="color:var(--color-cmd)">Email:</span> dhanushnaidu77@gmail.com</div><div><span style="color:var(--color-cmd)">LinkedIn:</span> <a href="https://linkedin.com/in/dhanush--s/" target="_blank">linkedin.com/in/dhanush--s</a></div><div><span style="color:var(--color-cmd)">GitHub:</span> <a href="https://github.com/dhanush" target="_blank">github.com/dhanush</a></div>`,
+      contact: `<div><span style="color:var(--color-cmd)">Email:</span> dhanushnaidu77@gmail.com</div><div><span style="color:var(--color-cmd)">LinkedIn:</span> <a href="https://linkedin.com/in/dhanush--s/" target="_blank" rel="noopener noreferrer">linkedin.com/in/dhanush--s</a></div><div><span style="color:var(--color-cmd)">GitHub:</span> <a href="https://github.com/dhanushnaidu77" target="_blank" rel="noopener noreferrer">github.com/dhanushnaidu77</a></div>`,
       sudo: '<span style="color:var(--color-error)">[sudo] Permission denied: You are not Dhanush.</span>',
-      skills: `<div style="color:var(--color-cmd)">☁ Cloud</div><div style="color:var(--text-muted);margin:0 0 6px 12px">AWS, Azure, GCP</div><div style="color:var(--color-success)">⚙ DevOps</div><div style="color:var(--text-muted);margin:0 0 6px 12px">K8s, Docker, Terraform, Ansible, Helm, Jenkins, GitHub Actions, ArgoCD, GitOps</div><div style="color:var(--color-error)">🛡 Security</div><div style="color:var(--text-muted);margin:0 0 6px 12px">Crowdstrike, WAF, SAST/DAST, DevSecOps, Nmap, SOC, PCI-DSS</div><div style="color:var(--color-purple)">📊 Monitoring</div><div style="color:var(--text-muted);margin:0 0 6px 12px">Datadog, Grafana, Prometheus, ELK, Kafka, Hadoop</div><div style="color:var(--color-warn)">💻 Languages</div><div style="color:var(--text-muted);margin:0 0 6px 12px">Python, Bash, PowerShell, Golang, Java, SQL</div><div style="color:var(--color-peach)">🌐 Web</div><div style="color:var(--text-muted);margin:0 0 0 12px">React, Node.js, HTML/CSS</div>`,
-      certs: `<div><span style="color:var(--color-success)">✔</span> AWS Solutions Architect – Associate</div><div><span style="color:var(--color-success)">✔</span> HashiCorp Terraform Associate</div><div><span style="color:var(--color-success)">✔</span> CompTIA Security+</div><div><span style="color:var(--color-success)">✔</span> Microsoft Azure AZ-900</div>`,
-      history: `<div style="color:var(--text-dim);margin-bottom:4px"># git log --oneline --reverse</div><div><span style="color:var(--color-warn)">a1b2c3d</span> <span style="color:var(--text-dim)">Sep 2017</span> — Start B.Tech @ SRM</div><div><span style="color:var(--color-warn)">e4f5a6b</span> <span style="color:var(--text-dim)">Jun 2021</span> — Graduate B.Tech</div><div><span style="color:var(--color-warn)">c7d8e9f</span> <span style="color:var(--text-dim)">Oct 2021</span> — DevOps @ IIT Madras</div><div><span style="color:var(--color-warn)">f0a1b2c</span> <span style="color:var(--text-dim)">Aug 2022</span> — DevOps @ Donyati</div><div><span style="color:var(--color-warn)">d3e4f5a</span> <span style="color:var(--text-dim)">Jan 2023</span> — M.S. Cybersecurity @ CSUDH</div><div><span style="color:var(--color-warn)">b6c7d8e</span> <span style="color:var(--text-dim)">Dec 2024</span> — Graduate M.S. (3.94)</div><div><span style="color:var(--color-success);font-weight:700">HEAD</span> <span style="color:var(--text-dim)">Jan 2025</span> — <b style="color:var(--text-main)">DevOps @ Bectran</b></div>`,
+      skills: `<div style="color:var(--color-error)">🛡 Security</div><div style="color:var(--text-muted);margin:0 0 6px 12px">CrowdStrike EDR, AWS WAF, in-app WAF, SAST/DAST, DevSecOps, Nmap, incident response, SOC, PCI-DSS</div><div style="color:var(--color-cmd)">☁ Cloud</div><div style="color:var(--text-muted);margin:0 0 6px 12px">AWS, Azure, GCP</div><div style="color:var(--color-success)">⚙ DevOps</div><div style="color:var(--text-muted);margin:0 0 6px 12px">K8s, Docker, Terraform, Ansible, Helm, Jenkins, GitHub Actions, ArgoCD, GitOps</div><div style="color:var(--color-purple)">📊 Monitoring</div><div style="color:var(--text-muted);margin:0 0 6px 12px">Datadog, Grafana, Prometheus, ELK, Kafka, Hadoop</div><div style="color:var(--color-warn)">💻 Languages</div><div style="color:var(--text-muted);margin:0 0 6px 12px">Python, Bash, PowerShell, Golang, Java, SQL</div><div style="color:var(--color-peach)">🌐 Web</div><div style="color:var(--text-muted);margin:0 0 0 12px">React, Node.js, HTML/CSS</div>`,
+      certs: `<div><span style="color:var(--color-success)">✔</span> CompTIA Security+</div><div><span style="color:var(--color-success)">✔</span> AWS Solutions Architect – Associate</div><div><span style="color:var(--color-success)">✔</span> HashiCorp Terraform Associate</div><div><span style="color:var(--color-success)">✔</span> Microsoft Azure AZ-900</div>`,
+      history: `<div style="color:var(--text-dim);margin-bottom:4px"># git log --oneline --reverse</div><div><span style="color:var(--color-warn)">a1b2c3d</span> <span style="color:var(--text-dim)">Sep 2017</span> — Start B.Tech @ SRM</div><div><span style="color:var(--color-warn)">e4f5a6b</span> <span style="color:var(--text-dim)">Jun 2021</span> — Graduate B.Tech</div><div><span style="color:var(--color-warn)">c7d8e9f</span> <span style="color:var(--text-dim)">Oct 2021</span> — Cloud DevOps Engineer</div><div><span style="color:var(--color-warn)">f0a1b2c</span> <span style="color:var(--text-dim)">Aug 2022</span> — DevOps Engineer</div><div><span style="color:var(--color-warn)">d3e4f5a</span> <span style="color:var(--text-dim)">Jan 2023</span> — M.S. Cybersecurity @ CSUDH</div><div><span style="color:var(--color-warn)">b6c7d8e</span> <span style="color:var(--text-dim)">Dec 2024</span> — Graduate M.S. (3.94)</div><div><span style="color:var(--color-success);font-weight:700">HEAD</span> <span style="color:var(--text-dim)">Jan 2025</span> — <b style="color:var(--text-main)">DevOps &amp; Security Engineer (EDR, WAF, SOC/PCI)</b></div>`,
     };
 
     input.addEventListener('keydown', function(e) {
@@ -1206,6 +1241,7 @@
         else if (cmd === 'resume') { window.open('assets/Dhanush-Suresh-Resume.pdf', '_blank'); r = '<span style="color:var(--color-success)">Opening resume.pdf...</span>'; }
         else if (cmd === 'theme' || cmd === 'crt') { document.body.classList.toggle('crt-mode'); r = document.body.classList.contains('crt-mode') ? '<span style="color:var(--color-success)">CRT mode: ON</span>' : '<span style="color:var(--color-warn)">CRT mode: OFF</span>'; }
         else if (cmd.startsWith('ping ')) { const t = cmd.substring(5); r = `<div style="color:var(--text-dim)">PING ${t} 56 bytes</div><div style="color:var(--color-success)">64 bytes: time=${Math.floor(Math.random() * 80 + 5)}ms</div>`; if (t.includes('linkedin')) setTimeout(() => window.open('https://linkedin.com/in/dhanush--s/', '_blank'), 1500); }
+        else if (cmd === 'nmap' || cmd.startsWith('nmap ')) { r = `<div style="color:var(--text-dim)">Starting Nmap 7.94 ( https://nmap.org )<br>Nmap scan report for dhanushnaidu.com</div><div style="color:var(--text-muted)">PORT&nbsp;&nbsp;&nbsp;&nbsp;STATE&nbsp;&nbsp;&nbsp;&nbsp;SERVICE</div><div>443/tcp <span style="color:var(--color-success)">open</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;https (portfolio)</div><div>22/tcp&nbsp; <span style="color:var(--color-error)">filtered</span> ssh</div><div>80/tcp&nbsp; <span style="color:var(--color-warn)">redirect</span> → 443</div><div style="color:var(--text-dim)">Nmap done: 1 IP address (1 host up). Nice try. ;)</div>`; }
         else if (cmd === 'exit') { r = '<span style="color:var(--color-warn)">There is no escape from this terminal.</span>'; }
         else if (cmd === 'rm -rf /' || cmd === 'rm -rf /*') { r = '<span style="color:var(--color-error)">Nice try. Permission denied.</span>'; }
         else if (cmd === 'cat /etc/passwd') { r = '<span style="color:var(--color-error)">Access denied. Incident logged.</span>'; }
@@ -1231,8 +1267,6 @@
       typeQuote();
       injectSecLabels();
       initThreeScene();
-      initCursor();
-      initMagnetic();
       initScramble();
       initThemeToggle();
     });
@@ -1261,64 +1295,6 @@
 
 
     /* ══════════════════════════════════════════
-       CUSTOM CURSOR — scoped, touch-disabled
-    ══════════════════════════════════════════ */
-    function initCursor() {
-      // Bail on touch devices
-      if (!window.matchMedia('(pointer: fine)').matches) return;
-
-      const dot  = document.getElementById('custom-cursor');
-      const ring = document.getElementById('custom-cursor-ring');
-      let mx = -100, my = -100, rx = -100, ry = -100;
-
-      document.addEventListener('mousemove', e => {
-        mx = e.clientX; my = e.clientY;
-        dot.style.left = mx + 'px';
-        dot.style.top  = my + 'px';
-        window._mouseNX = mx / window.innerWidth  - 0.5;
-        window._mouseNY = my / window.innerHeight - 0.5;
-      });
-      document.addEventListener('mouseleave', () => { dot.style.opacity = '0'; ring.style.opacity = '0'; });
-      document.addEventListener('mouseenter', () => { dot.style.opacity = '1'; ring.style.opacity = '1'; });
-
-      (function animRing() {
-        rx += (mx - rx) * 0.14;
-        ry += (my - ry) * 0.14;
-        ring.style.left = rx + 'px';
-        ring.style.top  = ry + 'px';
-        requestAnimationFrame(animRing);
-      })();
-
-      document.querySelectorAll('a, button, input, .hero-link, .cert-block, .edu-block').forEach(el => {
-        el.addEventListener('mouseenter', () => { dot.classList.add('hover'); ring.classList.add('hover'); });
-        el.addEventListener('mouseleave', () => { dot.classList.remove('hover'); ring.classList.remove('hover'); });
-      });
-    }
-
-
-    /* ══════════════════════════════════════════
-       MAGNETIC HERO LINKS
-    ══════════════════════════════════════════ */
-    function initMagnetic() {
-      document.querySelectorAll('.hero-link').forEach(btn => {
-        btn.addEventListener('mouseenter', () => {
-          btn.style.transition = 'transform 0.1s ease, box-shadow 0.3s, background 0.3s, color 0.3s, border-color 0.3s';
-        });
-        btn.addEventListener('mousemove', e => {
-          const r  = btn.getBoundingClientRect();
-          const dx = (e.clientX - (r.left + r.width  / 2)) * 0.30;
-          const dy = (e.clientY - (r.top  + r.height / 2)) * 0.30;
-          btn.style.transform = `translate(${dx}px, ${dy}px)`;
-        });
-        btn.addEventListener('mouseleave', () => {
-          btn.style.transition = 'transform 0.55s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.3s, background 0.3s, color 0.3s, border-color 0.3s';
-          btn.style.transform  = '';
-        });
-      });
-    }
-
-
-    /* ══════════════════════════════════════════
        TEXT SCRAMBLE
     ══════════════════════════════════════════ */
     function scramble(el, finalText, delay, duration) {
@@ -1341,14 +1317,13 @@
       const sub = document.querySelector('.hero-subtitle');
       if (sub) {
         const txt = sub.textContent;
-        const delay = 4200;
+        const delay = 2400;
         setTimeout(() => scramble(sub, txt, 0, 1000), delay);
       }
       const sObs2 = new IntersectionObserver(entries => {
         entries.forEach(e => {
           if (!e.isIntersecting) return;
-          const t = e.target.querySelector('.sec-label-title');
-          if (t && !t.dataset.s) { t.dataset.s = '1'; scramble(t, t.textContent, 80, 700); }
+          return;
         });
       }, { threshold: 0.3 });
       document.querySelectorAll('section').forEach(s => sObs2.observe(s));
@@ -1361,11 +1336,11 @@
     function injectSecLabels() {
       const defs = [
         { id: 'sec-hero',        num: '01', title: 'identity'    },
-        { id: 'sec-skills',      num: '02', title: 'processes'   },
+        { id: 'sec-skills',      num: '02', title: 'skills'      },
         { id: 'sec-exp',         num: '03', title: 'experience'  },
-        { id: 'sec-edu',         num: '04', title: 'education'   },
+        { id: 'sec-certs',       num: '04', title: 'credentials' },
         { id: 'sec-k8s',         num: '05', title: 'projects'    },
-        { id: 'sec-certs',       num: '06', title: 'credentials' },
+        { id: 'sec-edu',         num: '06', title: 'education'   },
         { id: 'sec-interactive', num: '07', title: 'terminal'    },
       ];
       defs.forEach(({ id, num, title }) => {
@@ -1382,165 +1357,87 @@
     /* ══════════════════════════════════════════
        THREE.JS INFRASTRUCTURE GRAPH
     ══════════════════════════════════════════ */
+    document.addEventListener('mousemove', e => {
+      window._mouseNX = e.clientX / window.innerWidth  - 0.5;
+      window._mouseNY = e.clientY / window.innerHeight - 0.5;
+    });
     function initThreeScene() {
       const cvs = document.getElementById('three-canvas');
       if (!cvs || window.innerWidth < 768 || typeof THREE === 'undefined') return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      const W = window.innerWidth;
-      const H = window.innerHeight;
       const renderer = new THREE.WebGLRenderer({ canvas: cvs, alpha: true, antialias: true });
-      renderer.setSize(W, H);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(52, W / H, 0.1, 100);
-      camera.position.set(0, 0, 8);
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+      camera.position.set(0, 0, 9);
 
       const grp = new THREE.Group();
       scene.add(grp);
 
-      const ND = [
-        [  0.0,  0.0,  0.0, 0x7aa2f7, 0.22, 'k8s-master'  ],
-        [ -2.2,  0.9,  0.3, 0x73daca, 0.13, 'docker'       ],
-        [  2.0,  0.6, -0.4, 0xbb9af7, 0.13, 'terraform'    ],
-        [ -1.4, -1.7,  0.8, 0xf7768e, 0.13, 'waf'          ],
-        [  1.4, -1.4, -0.9, 0xe0af68, 0.11, 'ci/cd'        ],
-        [ -0.4,  2.1,  0.5, 0xbb9af7, 0.10, 'datadog'      ],
-        [  1.1,  1.9, -0.3, 0xf7768e, 0.10, 'crowdstrike'  ],
-        [ -2.6, -0.2, -0.4, 0xff9e64, 0.09, 'prometheus'   ],
-        [  0.5, -2.4,  0.9, 0x9ece6a, 0.09, 'argocd'       ],
-        [  2.8, -0.7,  0.6, 0xe0af68, 0.09, 'vault'        ],
-        [ -0.9,  0.7, -2.2, 0xff9e64, 0.10, 'aws'          ],
-        [  0.1, -2.8, -0.5, 0xf7768e, 0.08, 'scanner'      ],
-        [ -1.9,  1.8,  0.9, 0x73daca, 0.08, 'elk'          ],
-        [  2.1, -1.9, -0.3, 0xff9e64, 0.08, 'ansible'      ],
-      ];
-
-      const EP = [
-        [0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[0,8],
-        [1,12],[2,9],[2,10],[3,6],[3,11],[4,8],[5,6],[5,12],
-        [7,11],[8,13],[9,3],[6,9],[4,13],[10,0],[12,0],[11,6]
-      ];
-
-      const nodes = ND.map(([x, y, z, color, size]) => {
-        const pos = new THREE.Vector3(x, y, z);
-        const g1 = new THREE.IcosahedronGeometry(size, 0);
-        const m1 = new THREE.MeshBasicMaterial({ color, wireframe: true, transparent: true, opacity: 0.72 });
-        const shell = new THREE.Mesh(g1, m1);
-        shell.position.copy(pos);
-        shell.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
-        grp.add(shell);
-
-        const g2 = new THREE.IcosahedronGeometry(size * 0.45, 0);
-        const m2 = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.45 });
-        const core = new THREE.Mesh(g2, m2);
-        core.position.copy(pos);
-        grp.add(core);
-
-        const g3 = new THREE.SphereGeometry(size * 3, 8, 8);
-        const m3 = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.042 });
-        const halo = new THREE.Mesh(g3, m3);
-        halo.position.copy(pos);
-        grp.add(halo);
-
-        return { pos, shell, core, halo, color, size };
-      });
-
-      EP.forEach(([i, j]) => {
-        const g = new THREE.BufferGeometry().setFromPoints([nodes[i].pos, nodes[j].pos]);
-        const m = new THREE.LineBasicMaterial({ color: 0x1a1e3c, transparent: true, opacity: 0.62 });
-        grp.add(new THREE.Line(g, m));
-      });
-
-      const particles = EP.map(([i, j]) => {
-        const color = Math.random() > 0.5 ? nodes[i].color : nodes[j].color;
-        const g = new THREE.SphereGeometry(0.022, 4, 4);
-        const m = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.88 });
-        const mesh = new THREE.Mesh(g, m);
-        grp.add(mesh);
-        return { from: nodes[i].pos, to: nodes[j].pos, t: Math.random(), speed: 0.0045 + Math.random() * 0.006, dir: 1, mesh };
-      });
-
-      for (let i = 0; i < 28; i++) {
-        const th = Math.random() * Math.PI * 2, ph = Math.random() * Math.PI;
-        const r = 1.8 + Math.random() * 2.2;
-        const g = new THREE.SphereGeometry(0.011, 4, 4);
-        const m = new THREE.MeshBasicMaterial({ color: [0x7aa2f7, 0x73daca, 0xbb9af7][i % 3], transparent: true, opacity: 0.12 + Math.random() * 0.18 });
-        const p = new THREE.Mesh(g, m);
-        p.position.set(r * Math.sin(ph) * Math.cos(th), r * Math.sin(ph) * Math.sin(th), r * Math.cos(ph));
-        grp.add(p);
+      // Sparse, calm network: points on a sphere, connected to near neighbours
+      const BASE = 0x7aa2f7, ALERT = 0xf7768e;
+      const N = 34, R = 2.6, pts = [];
+      for (let i = 0; i < N; i++) {           // fibonacci sphere = even spacing
+        const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.39996;
+        pts.push(new THREE.Vector3(Math.cos(th) * r * R, y * R, Math.sin(th) * r * R));
       }
+      const nodeMat = new THREE.MeshBasicMaterial({ color: BASE, transparent: true, opacity: 0.55 });
+      const nodeGeo = new THREE.SphereGeometry(0.035, 8, 8);
+      const nodes = pts.map(p => { const m = new THREE.Mesh(nodeGeo, nodeMat.clone()); m.position.copy(p); grp.add(m); return m; });
 
-      const ringG = new THREE.RingGeometry(0.05, 0.13, 64);
-      const ringM = new THREE.MeshBasicMaterial({ color: 0x7aa2f7, transparent: true, opacity: 0, side: THREE.DoubleSide });
-      const ring = new THREE.Mesh(ringG, ringM);
-      grp.add(ring);
+      const linePos = [];
+      pts.forEach((p, i) => pts.forEach((q, j) => { if (j > i && p.distanceTo(q) < 1.45) linePos.push(p.x, p.y, p.z, q.x, q.y, q.z); }));
+      const lg = new THREE.BufferGeometry();
+      lg.setAttribute('position', new THREE.Float32BufferAttribute(linePos, 3));
+      grp.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: BASE, transparent: true, opacity: 0.12 })));
 
-      const threatG = new THREE.RingGeometry(0.04, 0.1, 48);
-      const threatM = new THREE.MeshBasicMaterial({ color: 0xf7768e, transparent: true, opacity: 0, side: THREE.DoubleSide });
-      const threatRing = new THREE.Mesh(threatG, threatM);
-      grp.add(threatRing);
+      // Faint outer shell for depth
+      grp.add(new THREE.Mesh(new THREE.IcosahedronGeometry(R * 1.25, 1),
+        new THREE.MeshBasicMaterial({ color: BASE, wireframe: true, transparent: true, opacity: 0.035 })));
 
-      let time = 0, scanT = 0, scanPhase = 0, nextScan = 5;
-      let threatT = 0, threatPhase = 0, nextThreat = 9;
+      // Occasional "detection": one node turns red and fades back
+      let alertNode = null, alertT = 0, nextAlert = 4;
 
-      function tick() {
+      function layout() {
+        const W = window.innerWidth, H = window.innerHeight;
+        renderer.setSize(W, H);
+        camera.aspect = W / H; camera.updateProjectionMatrix();
+        // Sit to the right of the text column on wide screens
+        grp.position.x = W >= 1300 ? 3.4 : 0;
+      }
+      layout();
+
+      let last = performance.now();
+      function tick(now) {
         requestAnimationFrame(tick);
-        time += 0.006;
-        grp.rotation.y += 0.0017;
-        grp.rotation.x = Math.sin(time * 0.13) * 0.11;
+        const dt = Math.min((now - last) / 1000, 0.05); last = now;
+        grp.rotation.y += dt * 0.06;
+        grp.rotation.x = Math.sin(now * 0.00008) * 0.15;
 
-        nodes.forEach((n, i) => {
-          const s = 1 + Math.sin(time * 1.7 + i * 0.9) * 0.07;
-          n.shell.scale.setScalar(s);
-          n.core.scale.setScalar(s * 0.88);
-          n.shell.rotation.y += 0.006 + i * 0.0008;
-          n.shell.rotation.z += 0.003 + i * 0.0004;
-        });
-
-        particles.forEach(p => {
-          p.t += p.speed * p.dir;
-          if (p.t >= 1) { p.t = 1; p.dir = -1; }
-          if (p.t <= 0) { p.t = 0; p.dir = 1; }
-          p.mesh.position.lerpVectors(p.from, p.to, p.t);
-        });
-
-        nextScan -= 0.016;
-        if (nextScan <= 0 && scanPhase === 0) { scanPhase = 1; scanT = 0; nextScan = 9 + Math.random() * 6; }
-        if (scanPhase === 1) {
-          scanT += 0.02;
-          ring.scale.setScalar(scanT * 5);
-          ringM.opacity = Math.max(0, 0.28 - scanT * 0.22);
-          if (scanT > 1.5) { scanPhase = 0; ringM.opacity = 0; }
+        nextAlert -= dt;
+        if (nextAlert <= 0 && !alertNode) { alertNode = nodes[Math.floor(Math.random() * N)]; alertT = 0; }
+        if (alertNode) {
+          alertT += dt;
+          const k = Math.max(0, 1 - alertT / 2.5);
+          alertNode.material.color.setHex(k > 0 ? ALERT : BASE);
+          alertNode.material.opacity = 0.55 + 0.45 * k;
+          alertNode.scale.setScalar(1 + 1.2 * k);
+          if (k === 0) { alertNode = null; nextAlert = 6 + Math.random() * 6; }
         }
 
-        nextThreat -= 0.016;
-        if (nextThreat <= 0 && threatPhase === 0) { threatPhase = 1; threatT = 0; nextThreat = 14 + Math.random() * 10; }
-        if (threatPhase === 1) {
-          threatT += 0.025;
-          threatRing.scale.setScalar(threatT * 3.5);
-          threatM.opacity = Math.max(0, 0.35 - threatT * 0.28);
-          if (threatT < 0.4) { nodes[3].shell.material.opacity = 1; nodes[6].shell.material.opacity = 1; }
-          else { nodes[3].shell.material.opacity = 0.72; nodes[6].shell.material.opacity = 0.72; }
-          if (threatT > 1.4) { threatPhase = 0; threatM.opacity = 0; }
-        }
-
-        const tx = (window._mouseNX || 0) * 2.0;
-        const ty = -(window._mouseNY || 0) * 1.3;
-        camera.position.x += (tx - camera.position.x) * 0.04;
-        camera.position.y += (ty - camera.position.y) * 0.04;
-        camera.lookAt(0, 0, 0);
-
+        const tx = (window._mouseNX || 0) * 0.6, ty = -(window._mouseNY || 0) * 0.4;
+        camera.position.x += (tx - camera.position.x) * 0.03;
+        camera.position.y += (ty - camera.position.y) * 0.03;
+        camera.lookAt(grp.position.x * 0.15, 0, 0);
         renderer.render(scene, camera);
       }
-      tick();
+      requestAnimationFrame(tick);
 
       window.addEventListener('resize', () => {
         if (window.innerWidth < 768) { cvs.style.display = 'none'; return; }
         cvs.style.display = 'block';
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
+        layout();
       });
     }
   </script>
