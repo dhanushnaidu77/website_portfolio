@@ -761,7 +761,6 @@
       </div>
       <p class="hero-subtitle">&gt; Cloud Security &amp; DevSecOps Engineer</p>
       <p class="hero-tagline">I secure the path from commit to cloud edge: EDR, WAF, SAST/DAST in CI, detection pipelines, and SOC / PCI-DSS audit evidence. M.S. Cybersecurity &middot; CompTIA Security+.</p>
-      <p class="hero-quote" id="hero-quote"></p>
       <div class="hero-links">
         <a class="hero-link" href="mailto:dhanushnaidu77@gmail.com"><i class="bi bi-envelope"></i>email</a>
         <a class="hero-link" href="https://linkedin.com/in/dhanush--s/" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin"></i>linkedin</a>
@@ -1122,20 +1121,6 @@
 
 
     /* ══════════════════════════════════════════
-       HERO QUOTE
-    ══════════════════════════════════════════ */
-    const quoteText = 'shift left. log everything. trust nothing by default.';
-    function typeQuote() {
-      const el = document.getElementById('hero-quote');
-      let i = 0;
-      function t() { if (i < quoteText.length) { el.textContent += quoteText[i]; i++; setTimeout(t, 35); } }
-      // Delay less if boot was skipped
-      const delay = sessionStorage.getItem('booted') && !document.getElementById('boot-skip').offsetParent ? 600 : 1800;
-      setTimeout(t, delay);
-    }
-
-
-    /* ══════════════════════════════════════════
        NAV DOTS + SCROLL
     ══════════════════════════════════════════ */
     const navDots = document.querySelectorAll('.nav-dot');
@@ -1264,7 +1249,6 @@
     ══════════════════════════════════════════ */
     window.addEventListener('load', () => {
       runBoot();
-      typeQuote();
       injectSecLabels();
       initThreeScene();
       initScramble();
